@@ -1,0 +1,51 @@
+{
+    "name": "libjpegxs",
+    "Format": [
+        "JPEG XS"
+    ],
+    "version": "1.0.0",
+    "description": "JPEG XS decoder",
+    "filters": [
+        "jxsdec"
+    ],
+    "help": "This filter decodes JPEG XS (ISO/IEC 21122) - YUV 4:2:0, 4:2:2, 4:4:4, RGB with the reversible colour transform, grey, with or without alpha, 8 to 16 bits - found in MP4 files ('jxsm') and .jxs codestreams, to RGB.",
+    "support": [
+        "image",
+        "video"
+    ],
+    "sources": "https://bevara.ddns.net/sources/libjpegxs.accessor",
+    "filter_source": {
+        "jxsdec": "dec_jxs.c"
+    },
+    "extension": {
+        "jxs": "img"
+    },
+    "using": [
+        "mm_solver_minimal_1.0.1",
+        "mm_solver_1.0.1",
+        "mm_solver_1.0.2",
+        "mm_solver_1.0.3",
+        "mm_solver_1.0.4",
+        "mm_solver_1.0.5",
+        "mm_solver_1.0.6",
+        "mm_solver_1.0.7",
+        "mm_solver_1.0.8"
+    ],
+    "runtime": {
+        "jxsdec": {
+            "outputs": [
+                {
+                    "property": "GF_PROP_PID_PIXFMT",
+                    "format": [
+                        "GF_PIXEL_RGB"
+                    ]
+                }
+            ]
+        }
+    },
+    "patents": {
+        "status": "licence-required",
+        "note": "JPEG XS (ISO/IEC 21122): essential patents pooled by Vectis IP; SVT-JPEG-XS's BSD-2-Clause-Patent licence only covers Intel's own patents",
+        "checked": "2026-12-08"
+    }
+}
