@@ -2,7 +2,8 @@
  *  libc functions SVT-JPEG-XS's logger and allocator tracking use
  *  (Source/Lib/Common/Codec/SvtLog.c, Threads/SvtMalloc.c) that neither
  *  solver exports. A side module runs on one thread and is never unloaded,
- *  so (AGENTS.md, "Symboles qui font échouer le chargement du module"):
+ *  so, since a module whose imports cannot all be resolved fails to load or
+ *  fails on the first call:
  *   - atexit: the handlers would only close the log file; not registered;
  *   - flockfile / funlockfile: nothing to lock;
  *   - pthread_once: a flag, set before the routine runs.

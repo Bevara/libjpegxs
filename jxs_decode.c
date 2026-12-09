@@ -3,7 +3,8 @@
  *
  *  SVT-JPEG-XS's own API (svt_jpeg_xs_decoder_init / send_frame / get_frame)
  *  always runs its three decoding stages on worker threads, which never start
- *  in a side module: get_frame would wait forever (AGENTS.md, limit 4).
+ *  in a side module (pthread_create starts nothing there): get_frame would
+ *  wait forever.
  *  svt-jpeg-xs.patch adds svt_jpeg_xs_sync_decoder_*, the same stages called
  *  in order on the caller's thread, and that is what this file uses.
  *
@@ -14,7 +15,8 @@
  *  JPEG XS being a broadcast mezzanine codec (SMPTE ST 2110-22), with chroma
  *  repeated, never interpolated. The conversion is done in integers, so the
  *  native build and the wasm one give the same bytes. Grey is copied to the
- *  three channels and alpha dropped (AGENTS.md, limit 1).
+ *  three channels and alpha dropped: a grey or RGBA pid has no adaptation
+ *  path to writegen in this build.
  */
 #include <stdio.h>
 #include <stdlib.h>

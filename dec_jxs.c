@@ -12,11 +12,13 @@
  *     'jxsm' (ISO/IEC 21122-3) and, for a codec GPAC does not know, emits a
  *     pid whose codec id is that 4CC along with the picture size. The size is
  *     therefore known at configure_pid, where the output geometry is
- *     announced (AGENTS.md, limit 6), and the chain can end in an encoder;
+ *     announced - GPAC resolves the graph there - and the chain can end in an
+ *     encoder;
  *   - as a whole file: a .jxs raw codestream, decoded as a still picture (the
  *     first frame, if frames follow one another in the file).
  *
- *  The output is RGB24 (AGENTS.md, limit 1). The decoding itself is in
+ *  The output is RGB24: an RGBA pid has no adaptation path to writegen in
+ *  this build. The decoding itself is in
  *  jxs_decode.c, which knows nothing of GPAC.
  */
 
